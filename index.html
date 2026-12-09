@@ -167,7 +167,7 @@ function changeCover(){ document.getElementById('coverInput').click(); }
 function changeAvatar(){ document.getElementById('avatarInput').click(); }
 async function uploadCover(input){ let f=input.files[0]; if(!f) return; toast("جارٍ رفع الغلاف..."); let url=await uploadToStorage(f, "covers"); if(!url) return; await supabaseClient.from("users").update({cover_url:url}).eq("id",currentUser.id); currentUserData.cover_url=url; toast("تم تحديث الغلاف ✅"); loadFullProfile(); }
 async function uploadAvatar(input){ let f=input.files[0]; if(!f) return; toast("جارٍ رفع الصورة..."); let url=await uploadToStorage(f, "avatars"); if(!url) return; await supabaseClient.from("users").update({avatar_url:url}).eq("id",currentUser.id); currentUserData.avatar_url=url; toast("تم تحديث الصورة ✅"); loadFullProfile(); }
-  </script><script>
+</script><script>
 // ===== الجزء 2 - الموجز + العدادات + الدخول + الملف + الريلز =====
 
 async function checkUser(){
@@ -1909,4 +1909,4 @@ addTopButtons = function(){
   },500);
 };
   </script></body>
-</html>
+  </html>
